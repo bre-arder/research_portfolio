@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bre Arder — UX Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #141413;
+  --ink2: #2c2b28;
+  --ink3: #828179;
+  --paper: #faf9f5;
+  --paper2: #f0efea;
+  --paper3: #e8e6dc;
+  --accent: #d97757;
+  --accent2: #cc785c;
+  --teal: #6a9bcc;
+  --teal-light: #e4eef7;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --r: 4px;
+  --rl: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.65; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,249,245,0.93); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--paper3);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 58px;
+}
+.nav-logo { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+.nav-links a { font-size: 0.8rem; font-weight: 400; color: var(--ink3); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-case-links { display: flex; gap: 1rem; list-style: none; }
+.nav-case-links a { font-size: 0.75rem; color: var(--ink3); text-decoration: none; padding: 0.3rem 0.7rem; border-radius: 100px; border: 1px solid var(--paper3); transition: all 0.2s; white-space: nowrap; }
+.nav-case-links a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* READING BAR */
+.reading-bar { position: fixed; top: 58px; left: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; z-index: 99; transition: width 0.1s; }
+
+/* HERO */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 8rem 2.5rem 5rem; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(217,119,87,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 70%, rgba(106,155,204,0.06) 0%, transparent 60%); }
+.hero-content { position: relative; z-index: 1; }
+.hero-map { position: relative; z-index: 1; }
+.world-map { width: 100%; height: auto; }
+.map-pin circle { transition: r 0.3s; }
+.map-pulse { animation: pulse 2.5s ease-out infinite; }
+@keyframes pulse { 0% { r: 10; opacity: 0.25; } 70% { r: 22; opacity: 0; } 100% { r: 22; opacity: 0; } }
+.hero-loc { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 1.25rem; }
+.hero-name { font-family: var(--serif); font-size: clamp(3.2rem, 6vw, 5.5rem); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 2.5rem; }
+.hero-name em { font-style: italic; color: var(--accent); }
+.hero-tag { max-width: 500px; font-size: 1.05rem; color: var(--ink2); font-weight: 300; line-height: 1.65; margin-bottom: 4rem; }
+.hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.stat-num { font-family: var(--serif); font-size: 2.2rem; line-height: 1; color: var(--ink); display: block; }
+.stat-label { font-size: 0.73rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); display: block; margin-top: 0.15rem; }
+.hero-cta { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 100px; font-size: 0.88rem; font-weight: 500; transition: background 0.2s, transform 0.15s; }
+.hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+/* SHARED SECTION */
+section { padding: 5rem 2.5rem; }
+.s-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.6rem; }
+.s-title { font-family: var(--serif); font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.25rem; }
+.s-intro { max-width: 620px; font-size: 1rem; color: var(--ink2); font-weight: 300; line-height: 1.7; }
+
+/* ABOUT */
+#about { background: var(--ink); position: relative; }
+#about .s-label { color: var(--accent2); }
+#about .s-title { color: var(--paper); }
+#about .s-intro { color: rgba(250,249,245,0.72); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2.5rem; align-items: start; }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; align-items: start; }
+.about-right { position: relative; }
+.about-timeline-line {
+  position: absolute; left: 3px; top: 6px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent) 0px,
+    var(--accent) 3px,
+    transparent 3px,
+    transparent 10px
+  );
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.08) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.08) 100%);
+}
+.about-layout .timeline-item { position: relative; padding-left: 1.8rem; margin-bottom: 1.6rem; display: block; }
+.about-layout .t-dot {
+  position: absolute; left: 0; top: 6px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0; margin: 0;
+}
+.about-layout .t-co { font-weight: 500; font-size: 0.9rem; color: rgba(250,249,245,0.9); }
+.about-layout .t-role { font-size: 0.77rem; color: rgba(250,249,245,0.45); margin-top: 0.2rem; line-height: 1.45; }
+.timeline-item { display: flex; gap: 1.2rem; margin-bottom: 1.25rem; }
+.t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 0.38rem; margin-left: -2.1rem; }
+.t-co { font-weight: 500; font-size: 0.88rem; color: rgba(250,249,245,0.9); }
+.t-role { font-size: 0.77rem; color: rgba(250,249,245,0.45); margin-top: 0.1rem; }
+
+.skill-cat { margin-bottom: 1.75rem; }
+.skill-cat-lbl { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,249,245,0.38); margin-bottom: 0.6rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill-tag { background: rgba(250,249,245,0.09); border: 1px solid rgba(250,249,245,0.13); color: rgba(250,249,245,0.78); padding: 0.3rem 0.85rem; border-radius: 100px; font-size: 0.8rem; }
+
+/* CASE STUDY NAV INDEX */
+#cases-index { background: var(--paper); }
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+.case-index-card { background: white; border: 1px solid var(--paper3); border-radius: var(--rl); padding: 1.4rem; text-decoration: none; display: flex; flex-direction: column; transition: all 0.2s; position: relative; }
+.case-index-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(20,20,19,0.1); }
+.ci-num { font-family: var(--serif); font-size: 2rem; color: var(--paper3); line-height: 1; margin-bottom: 0.5rem; }
+.ci-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.ci-tag { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 100px; font-weight: 500; }
+.tag-q { background: rgba(217,119,87,0.1); color: var(--accent); }
+.tag-n { background: rgba(106,155,204,0.1); color: var(--teal); }
+.tag-m { background: rgba(204,120,92,0.1); color: var(--accent2); }
+.tag-f { background: rgba(44,43,40,0.1); color: var(--ink2); }
+.cs-hero.dark .tag-f { background: rgba(250,249,245,0.15); color: var(--paper); }
+.ci-title { font-family: var(--serif); font-size: 1.1rem; line-height: 1.2; color: var(--ink); margin-bottom: 0.3rem; margin-top: auto; }
+.ci-co { font-size: 0.78rem; color: var(--ink3); }
+
+/* ===== FULL CASE STUDY SECTIONS ===== */
+.cs { padding: 0; }
+.cs-hero {
+  padding: 5rem 2.5rem 3.5rem;
+  border-bottom: 1px solid var(--paper3);
+  position: relative;
+}
+.cs-hero.dark { background: var(--ink); }
+.cs-hero.light { background: var(--paper2); }
+.cs-hero.teal { background: #1a3350; }
+.cs-eyebrow { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cs-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+.cs-hero.dark .cs-title { color: var(--paper); }
+.cs-hero.light .cs-title { color: var(--ink); }
+.cs-hero.teal .cs-title { color: rgba(255,255,255,0.95); }
+.cs-subtitle { font-size: 1rem; font-weight: 300; max-width: 600px; line-height: 1.65; }
+.cs-hero.dark .cs-subtitle { color: rgba(250,249,245,0.65); }
+.cs-hero.light .cs-subtitle { color: var(--ink2); }
+.cs-hero.teal .cs-subtitle { color: rgba(255,255,255,0.65); }
+.cs-outcome-row { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 2rem; }
+.cs-outcome { }
+.cs-outcome-num { font-family: var(--serif); font-size: 2rem; line-height: 1; display: block; }
+.cs-hero.dark .cs-outcome-num { color: var(--accent2); }
+.cs-hero.light .cs-outcome-num { color: var(--accent); }
+.cs-hero.teal .cs-outcome-num { color: #a8c8e8; }
+.cs-outcome-lbl { font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; display: block; margin-top: 0.15rem; }
+.cs-hero.dark .cs-outcome-lbl { color: rgba(250,249,245,0.45); }
+.cs-hero.light .cs-outcome-lbl { color: var(--ink3); }
+.cs-hero.teal .cs-outcome-lbl { color: rgba(255,255,255,0.5); }
+
+.cs-body { padding: 3.5rem 2.5rem; background: white; }
+.cs-body.gray { background: var(--paper2); }
+.cs-body.dark { background: #1c1b19; }
+
+.cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.cs-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; align-items: start; }
+.cs-lbl { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem; font-weight: 500; }
+.cs-body.dark .cs-lbl { color: rgba(250,249,245,0.4); }
+.cs-text { font-size: 0.92rem; color: var(--ink2); line-height: 1.7; }
+.cs-body.dark .cs-text { color: rgba(250,249,245,0.72); }
+.cs-h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.2; }
+.cs-body.dark .cs-h3 { color: rgba(250,249,245,0.9); }
+
+.cs-divider { height: 1px; background: var(--paper3); margin: 2.5rem 0; }
+.cs-body.dark .cs-divider { background: rgba(250,249,245,0.1); }
+
+/* Project details sidebar */
+.cs-details-box {
+  background: var(--paper); border: 1px solid var(--paper3);
+  border-radius: var(--rl); padding: 1.5rem;
+}
+.cs-body.dark .cs-details-box { background: rgba(250,249,245,0.05); border-color: rgba(250,249,245,0.1); }
+.cs-detail-row { margin-bottom: 1rem; }
+.cs-detail-row:last-child { margin-bottom: 0; }
+.cs-detail-key { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.2rem; }
+.cs-body.dark .cs-detail-key { color: rgba(250,249,245,0.38); }
+.cs-detail-val { font-size: 0.85rem; color: var(--ink); font-weight: 400; line-height: 1.5; }
+.cs-body.dark .cs-detail-val { color: rgba(250,249,245,0.82); }
+
+/* Methods steps */
+.cs-steps { display: flex; flex-direction: column; gap: 0; }
+.cs-step { display: flex; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--paper3); align-items: flex-start; }
+.cs-body.dark .cs-step { border-color: rgba(250,249,245,0.1); }
+.cs-step:last-child { border-bottom: none; }
+.cs-step-num { font-family: var(--serif); font-size: 1.5rem; color: var(--paper3); line-height: 1; flex-shrink: 0; width: 2rem; }
+.cs-body.dark .cs-step-num { color: rgba(250,249,245,0.18); }
+.cs-step-title { font-weight: 500; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.3rem; }
+.cs-body.dark .cs-step-title { color: rgba(250,249,245,0.9); }
+.cs-step-desc { font-size: 0.85rem; color: var(--ink3); line-height: 1.65; }
+.cs-body.dark .cs-step-desc { color: rgba(250,249,245,0.55); }
+
+/* Insight callouts */
+.cs-insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.cs-insight { background: var(--paper); border: 1px solid var(--paper3); border-radius: var(--rl); padding: 1.25rem; border-left: 3px solid var(--accent); }
+.cs-body.dark .cs-insight { background: rgba(250,249,245,0.05); border-color: rgba(250,249,245,0.1); border-left-color: var(--accent2); }
+.cs-insight-title { font-weight: 500; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.4rem; }
+.cs-body.dark .cs-insight-title { color: rgba(250,249,245,0.9); }
+.cs-insight-text { font-size: 0.82rem; color: var(--ink3); line-height: 1.6; }
+.cs-body.dark .cs-insight-text { color: rgba(250,249,245,0.55); }
+
+/* Chips */
+.chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.chip { font-size: 0.8rem; padding: 0.4rem 0.9rem; border-radius: 100px; font-weight: 500; }
+.chip-impact { background: rgba(217,119,87,0.1); color: var(--accent); border: 1px solid rgba(217,119,87,0.2); }
+.chip-outcome { background: var(--teal-light); color: var(--teal); border: 1px solid rgba(106,155,204,0.18); }
+.chip-method { background: rgba(204,120,92,0.08); color: var(--accent2); border: 1px solid rgba(204,120,92,0.18); }
+
+/* Quote callout */
+.cs-quote { border-left: 3px solid var(--accent); padding: 1rem 1.25rem; background: var(--paper); border-radius: 0 var(--r) var(--r) 0; margin: 1.5rem 0; }
+.cs-body.dark .cs-quote { background: rgba(250,249,245,0.05); border-left-color: var(--accent2); }
+.cs-quote p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink); line-height: 1.55; }
+.cs-body.dark .cs-quote p { color: rgba(250,249,245,0.88); }
+.cs-quote cite { font-size: 0.78rem; color: var(--ink3); display: block; margin-top: 0.4rem; }
+.cs-body.dark .cs-quote cite { color: rgba(250,249,245,0.45); }
+
+/* Timeline */
+.cs-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; margin-top: 1.5rem; }
+.cs-tl-phase { padding: 1rem; border-right: 1px solid var(--paper3); }
+.cs-tl-phase:last-child { border-right: none; }
+.cs-tl-month { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+.cs-tl-name { font-weight: 500; font-size: 0.85rem; color: var(--ink); margin-bottom: 0.3rem; }
+.cs-tl-desc { font-size: 0.78rem; color: var(--ink3); line-height: 1.5; }
+
+/* Persona cards */
+.persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.persona-card { background: white; border: 1px solid var(--paper3); border-radius: var(--rl); padding: 1.25rem; display: flex; flex-direction: column; }
+.persona-name { font-weight: 500; font-size: 1rem; color: var(--ink); margin-bottom: 0.2rem; }
+.persona-type { font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.75rem; }
+.persona-quote { font-family: var(--serif); font-style: italic; font-size: 0.88rem; color: var(--ink2); line-height: 1.5; margin-bottom: 0.75rem; border-left: 2px solid var(--paper3); padding-left: 0.75rem; min-height: 7em; }
+.persona-item { font-size: 0.78rem; color: var(--ink3); margin-bottom: 0.2rem; }
+.persona-item strong { color: var(--ink2); font-weight: 500; }
+
+/* Journey map */
+.journey-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 1.25rem; }
+.journey-table th { background: var(--ink); color: var(--paper); padding: 0.6rem 0.9rem; text-align: left; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.journey-table td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--paper3); vertical-align: top; color: var(--ink2); }
+.journey-table tr:last-child td { border-bottom: none; }
+.journey-table tr:nth-child(even) td { background: var(--paper); }
+.jt-stage { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.jt-pos { color: var(--teal); font-size: 0.78rem; }
+.jt-neg { color: var(--accent); font-size: 0.78rem; }
+
+/* Policy diff boxes */
+.policy-diff { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+.policy-box { border-radius: var(--rl); padding: 1.25rem; border: 1px solid; }
+.policy-before { background: rgba(217,119,87,0.05); border-color: rgba(217,119,87,0.2); }
+.policy-after { background: rgba(106,155,204,0.05); border-color: rgba(106,155,204,0.2); }
+.policy-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 500; }
+.policy-before .policy-label { color: var(--accent); }
+.policy-after .policy-label { color: var(--teal); }
+.policy-rule { font-family: 'Courier New', monospace; font-size: 0.82rem; background: rgba(0,0,0,0.05); border-radius: var(--r); padding: 0.75rem; color: var(--ink2); line-height: 1.5; }
+
+/* Impact bar */
+.impact-bar { background: var(--ink); color: var(--paper); padding: 2rem 2.5rem; }
+.impact-bar-inner { display: flex; gap: 3rem; flex-wrap: wrap; align-items: center; }
+.impact-bar-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,249,245,0.4); margin-bottom: 0.3rem; }
+.impact-bar-val { font-family: var(--serif); font-size: 1.6rem; color: var(--paper); line-height: 1; }
+.impact-bar-note { font-size: 0.78rem; color: rgba(250,249,245,0.55); margin-top: 0.2rem; }
+
+/* Chart container */
+.chart-container { background: white; border: 1px solid var(--paper3); border-radius: var(--rl); padding: 1.5rem; }
+.chart-title { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 1rem; }
+.chart-wrap { position: relative; }
+
+/* UNHCR policy vs reality */
+.policy-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.pv-box { border-radius: var(--rl); padding: 1.25rem; }
+.pv-box.policy { background: rgba(106,155,204,0.06); border: 1px solid rgba(106,155,204,0.18); }
+.pv-box.reality { background: rgba(217,119,87,0.06); border: 1px solid rgba(217,119,87,0.18); }
+.pv-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.75rem; }
+.pv-box.policy .pv-label { color: var(--teal); }
+.pv-box.reality .pv-label { color: var(--accent); }
+.pv-item { font-size: 0.85rem; color: var(--ink2); line-height: 1.6; margin-bottom: 0.5rem; padding-left: 1rem; position: relative; }
+.pv-item::before { content: '→'; position: absolute; left: 0; color: var(--ink3); font-size: 0.75rem; }
+
+/* Feedback loop diagram */
+.feedback-loop { display: flex; flex-direction: column; gap: 0; margin-top: 1.5rem; border: 1px solid var(--paper3); border-radius: var(--rl); overflow: hidden; }
+.fl-step { display: flex; gap: 1.25rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--paper3); align-items: flex-start; }
+.fl-step:last-child { border-bottom: none; }
+.fl-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 500; flex-shrink: 0; }
+.fl-text { font-size: 0.88rem; color: var(--ink2); line-height: 1.6; padding-top: 0.15rem; }
+
+/* WHY HIRE ME */
+#why-hire { background: var(--ink); }
+#why-hire .s-label { color: var(--accent2); }
+#why-hire .s-title { color: var(--paper); }
+#why-hire .s-intro { color: rgba(250,249,245,0.65); }
+.anth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 0; align-items: start; }
+.alignment-q { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(250,249,245,0.4); margin-bottom: 0.4rem; }
+.alignment-a { font-size: 1rem; color: rgba(250,249,245,0.8); line-height: 1.7; margin-bottom: 2rem; }
+.alignment-a strong { color: var(--accent2); font-weight: 500; }
+.spark-list { list-style: none; }
+.spark-list li { padding: 1rem 0; border-bottom: 1px solid rgba(250,249,245,0.08); display: flex; gap: 1rem; align-items: flex-start; }
+.spark-num { font-family: var(--serif); font-size: 1.6rem; color: var(--accent); line-height: 1; flex-shrink: 0; width: 2rem; text-align: right; }
+.spark-text { font-size: 0.88rem; color: rgba(250,249,245,0.65); line-height: 1.65; }
+.spark-text strong { color: rgba(250,249,245,0.92); font-weight: 500; display: block; margin-bottom: 0.2rem; }
+
+/* CONTACT */
+#contact { background: var(--paper2); text-align: center; }
+#contact .s-title { max-width: 600px; margin: 0 auto 1rem; }
+#contact .s-intro { margin: 0 auto 2rem; text-align: center; }
+.contact-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.contact-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.72rem 1.35rem; border-radius: 100px; font-size: 0.88rem; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+.contact-btn.pri { background: var(--ink); color: var(--paper); }
+.contact-btn.pri:hover { background: var(--accent); }
+.contact-btn.sec { background: transparent; color: var(--ink); border: 1px solid var(--paper3); }
+.contact-btn.sec:hover { border-color: var(--ink); }
+
+footer { background: var(--ink); color: rgba(250,249,245,0.3); padding: 1.25rem 2.5rem; font-size: 0.75rem; display: flex; justify-content: space-between; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.wib-skill-cat { margin-bottom: 1rem; }
+.wib-skill-lbl { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,249,245,0.38); margin-bottom: 0.5rem; }
+.wib-skill-cat .skill-tag { background: rgba(250,249,245,0.09); border: 1px solid rgba(250,249,245,0.13); color: rgba(250,249,245,0.72); font-size: 0.7rem; padding: 0.22rem 0.7rem; }
+.wib-skill-cat .skill-tags { gap: 0.3rem; }
+
+@media (max-width: 768px) {
+  nav { padding: 0 1.25rem; }
+  .nav-case-links { display: none; }
+  section { padding: 3.5rem 1.25rem; }
+  .hero { padding: 6rem 1.25rem 3.5rem; grid-template-columns: 1fr; }
+  .hero-map { display: none; }
+  .about-grid, .about-layout, .cs-two, .cs-three, .anth-grid, .policy-diff, .policy-vs { grid-template-columns: 1fr; gap: 2rem; }
+  .cs-hero, .cs-body, .impact-bar { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<div class="reading-bar" id="rb"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Bre Arder</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cases-index">Cases</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 class="hero-name reveal">Human Understanding<br>at the <em>Frontier</em></h1>
+    <p class="hero-tag reveal">Mixed-methods, AI-native, always human-centered.</p>
+    <a href="#cases-index" class="hero-cta reveal">View 8 Case Studies →</a>
+  </div>
+</section>
+
+<!-- ABOUT + WHY HIRE ME (merged) -->
+<section id="about">
+  <p class="s-label reveal">Who I am</p>
+  <h2 class="s-title reveal">Researcher. Strategist.<br>AI-native practitioner.</h2>
+  <div class="about-layout">
+    <div class="reveal">
+      <p class="s-intro" style="margin-top:0">I'm a researcher and strategist with 10+ years of experience embedding human insight across the full product development lifecycle, from early-stage discovery to post-launch measurement.</p>
+      <p class="s-intro" style="margin-top:1rem">I specialize in mixed-methods research for complex, fast-moving products. My work spans AI-assisted developer tools, enterprise software, and platform ecosystems. Across all of them, I've studied how people adopt and build capability with new tools, and how to measure it.</p>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-timeline-line"></div>
+      <div class="timeline-item"><div class="t-dot"></div><div><div class="t-co">Google</div><div class="t-role">Sr. UX Researcher · IDX/Firebase Studio · 2021–2025</div></div></div>
+      <div class="timeline-item"><div class="t-dot"></div><div><div class="t-co">Autodesk</div><div class="t-role">Sr. UX Researcher · Digital Platform &amp; Experience · 2018–2021</div></div></div>
+      <div class="timeline-item"><div class="t-dot"></div><div><div class="t-co">Contact Design</div><div class="t-role">UX Researcher, Research Operations Coordinator · 2017–2018</div></div></div>
+      <div class="timeline-item"><div class="t-dot"></div><div><div class="t-co">Glass Lewis</div><div class="t-role">Research Associate, Client Services Policy Specialist · 2015–2016</div></div></div>
+      <div class="timeline-item"><div class="t-dot"></div><div><div class="t-co">Fulbright Fellowship</div><div class="t-role">Research Consultant · Cairo, Egypt · 2009–2010</div></div></div>
+    </div>
+  </div>
+
+  <!-- What I bring -->
+  <div style="margin-top:3.5rem;padding-top:3rem;border-top:1px solid rgba(250,249,245,0.12);">
+    <div class="anth-grid reveal">
+      <div>
+        <p class="s-label" style="color:var(--accent2)">What I bring</p>
+        <h3 class="s-title" style="color:var(--paper);margin-bottom:2.5rem;font-size:clamp(1.6rem,3vw,2.4rem)">Rigor, velocity, and research<br>that moves product.</h3>
+        <p class="alignment-q">Research strategy, not just execution</p>
+        <p class="alignment-a">I've led research at every stage of a product's life, from the earliest days when the users aren't yet defined, through rapid scaling, to mature products where the work is about sharpening what already exists. <strong>I know which questions matter at each stage, I know when the stage has changed, and I'm already working on what comes next.</strong></p>
+        <p class="alignment-q">Velocity without sacrificing rigor</p>
+        <p class="alignment-a">I've directed the design of pipelines, instrumentation, and analytical models — not always doing the technical work myself, but always understanding it well enough to specify it precisely and know when it's right. The rigor lives in the measures: a feedback taxonomy validated to 80% inter-rater reliability, a three-year longitudinal effort metric, an LLM evaluation framework checked against a gold set. <strong>Collaboration accelerates the work, and independence doesn't slow it down.</strong></p>
+        <p class="alignment-q">AI-Native</p>
+        <p class="alignment-a"><strong>I'm not learning to work with AI, I'm already doing it</strong>, from building classification pipelines to synthesizing and sharing insights at scale from large unstructured datasets. And I've spent years on the other side of that question too: studying how developers and builders integrate AI and agents into their own work, embedded inside one of the teams building the tools they're using.</p>
+      </div>
+      <div>
+        <p style="font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.45);margin-bottom:1rem">Skills, Tools &amp; Methods</p>
+        <div class="wib-skill-cat">
+          <p class="wib-skill-lbl">AI-Native Research Practice</p>
+          <div class="skill-tags">
+            <span class="skill-tag">LLM-Powered Classification Pipelines</span><span class="skill-tag">AI-Driven Thematic Analysis</span><span class="skill-tag">AI-Native Synthesis at Scale</span><span class="skill-tag">Gemini 2.5 Pro (Vertex AI)</span><span class="skill-tag">NotebookLM</span><span class="skill-tag">Prompt Engineering for Research</span><span class="skill-tag">Automated Feedback Taxonomies</span><span class="skill-tag">Research Tool Building</span><span class="skill-tag">LLM Evaluation Frameworks</span><span class="skill-tag">Research Instrument Prototyping</span><span class="skill-tag">Dogfooding &amp; Longitudinal Product Use</span>
+          </div>
+        </div>
+        <div class="wib-skill-cat">
+          <p class="wib-skill-lbl">Qualitative Methods</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Ethnography</span><span class="skill-tag">1:1 In-Depth Interviews</span><span class="skill-tag">Directed Storytelling</span><span class="skill-tag">Usability Testing</span><span class="skill-tag">Large-Scale Qualitative Instrument Design</span><span class="skill-tag">Heuristic Analysis</span><span class="skill-tag">Journey Mapping</span><span class="skill-tag">Concept Testing</span><span class="skill-tag">Field Observation &amp; Contextual Inquiry</span><span class="skill-tag">Persona Development</span><span class="skill-tag">Co-design &amp; Collaborative Sensemaking</span><span class="skill-tag">Diary Studies</span><span class="skill-tag">Behavioral Trace Analysis</span><span class="skill-tag">Large-Scale Open-Text Analysis</span><span class="skill-tag">Mixed-Fidelity Prototype Testing</span>
+          </div>
+        </div>
+        <div class="wib-skill-cat">
+          <p class="wib-skill-lbl">Quantitative &amp; Data Fluency</p>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL — Data Sampling &amp; Analysis</span><span class="skill-tag">Research Instrumentation Design</span><span class="skill-tag">Telemetry &amp; Behavioral Analytics</span><span class="skill-tag">HaTS / CSAT Programs</span><span class="skill-tag">Customer Effort Score</span><span class="skill-tag">Large-Scale Survey Design</span><span class="skill-tag">Segmentation &amp; Cluster Analysis</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">PowerBI</span><span class="skill-tag">Looker Studio</span><span class="skill-tag">Qualtrics Text iQ / Stats iQ</span>
+          </div>
+        </div>
+        <div class="wib-skill-cat">
+          <p class="wib-skill-lbl">Strategy &amp; Research Operations</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Research Strategy &amp; Prioritization</span><span class="skill-tag">Audience-Calibrated Research Communication</span><span class="skill-tag">Workshop Facilitation</span><span class="skill-tag">Research Ops</span><span class="skill-tag">Research Team Leadership</span><span class="skill-tag">Research Training</span><span class="skill-tag">Vendor Research Strategy</span><span class="skill-tag">Competitive Analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY INDEX -->
+<section id="cases-index">
+  <p class="s-label reveal">Selected Work</p>
+  <h2 class="s-title reveal">8 Case Studies</h2>
+  <p class="s-intro reveal">Eight cases spanning more than a decade of research, from ethnographic work in Cairo to AI-native practice at Google. All aimed at making user reality impossible to ignore.</p>
+  <div class="cases-grid reveal">
+    <a href="#case1" class="case-index-card"><div class="ci-num">01</div><div class="ci-tags"><span class="ci-tag tag-n">AI-Native</span><span class="ci-tag tag-m">Tool Building</span></div><p class="ci-title">Closing the Loop from Score to Signal</p><p class="ci-co">Google / Firebase Studio</p></a>
+    <a href="#case2" class="case-index-card"><div class="ci-num">02</div><div class="ci-tags"><span class="ci-tag tag-m">Strategic Pivot</span><span class="ci-tag tag-n">AI-Native</span></div><p class="ci-title">Builder Mindsets Framework</p><p class="ci-co">Google / Firebase Studio</p></a>
+    <a href="#case3" class="case-index-card"><div class="ci-num">03</div><div class="ci-tags"><span class="ci-tag tag-n">Strategic Validation</span><span class="ci-tag tag-m">Cohort Design</span></div><p class="ci-title">Validating the Framework</p><p class="ci-co">Google / Firebase Studio</p></a>
+    <a href="#case4" class="case-index-card"><div class="ci-num">04</div><div class="ci-tags"><span class="ci-tag tag-n">Research Strategy</span><span class="ci-tag tag-m">Competitive Intelligence</span></div><p class="ci-title">Commissioning Strategic Research</p><p class="ci-co">Google / Firebase Studio</p></a>
+    <a href="#case5" class="case-index-card"><div class="ci-num">05</div><div class="ci-tags"><span class="ci-tag tag-q">Foundational</span><span class="ci-tag tag-m">Longitudinal</span></div><p class="ci-title">The Future of Make</p><p class="ci-co">Autodesk</p></a>
+    <a href="#case6" class="case-index-card"><div class="ci-num">06</div><div class="ci-tags"><span class="ci-tag tag-n">Program Design</span><span class="ci-tag tag-m">Continuous Measurement</span></div><p class="ci-title">Customer Effort Score Program</p><p class="ci-co">Autodesk</p></a>
+    <a href="#case7" class="case-index-card"><div class="ci-num">07</div><div class="ci-tags"><span class="ci-tag tag-m">Cross-Functional</span><span class="ci-tag tag-q">Research-to-Production</span></div><p class="ci-title">The Spirit of the Rule</p><p class="ci-co">Glass Lewis</p></a>
+    <a href="#case8" class="case-index-card"><div class="ci-num">08</div><div class="ci-tags"><span class="ci-tag tag-f">Field Research</span><span class="ci-tag tag-q">Ethnography</span></div><p class="ci-title">Liminal State</p><p class="ci-co">Fulbright Fellowship</p></a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CASE 1: CLOSING THE LOOP FROM SCORE TO SIGNAL -->
+<!-- ============================================================ -->
+<article class="cs" id="case1">
+  <div class="cs-hero dark">
+    <div class="cs-eyebrow"><span class="ci-tag tag-n">AI-Native</span><span class="ci-tag tag-m">Tool Building</span><span class="ci-tag tag-f">Program Design</span></div>
+    <h2 class="cs-title">01 — Closing the Loop from Score to Signal</h2>
+    <p class="cs-subtitle">Designing the end-to-end feedback infrastructure for an AI-native developer platform: continuous in-product survey, AI-powered open-text classification, real-time dashboard, and telemetry integration.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">4</span><span class="cs-outcome-lbl">Program components built</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">80%+</span><span class="cs-outcome-lbl">LLM classification agreement</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">40K+</span><span class="cs-outcome-lbl">Open-text responses analyzed</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">Real-time</span><span class="cs-outcome-lbl">Feedback to insight</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">Firebase Studio launched in April 2025 as the natively agentic evolution of Project IDX. As the platform scaled to a much broader builder population, the existing feedback infrastructure (a single in-product satisfaction survey) hadn't yet caught up to either the diversity of users or the complexity of an agentic developer experience.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">The first-generation HaTS survey provided a continuous pulse on satisfaction, but it couldn't answer the questions that actually drove product decisions: who was dissatisfied, why were they struggling, and which interactions preceded a negative experience? Manual analysis of open-ended responses didn't scale. Telemetry and survey data lived in separate silos. Stakeholders lacked timely access to synthesized feedback. As the user base evolved, the instrument itself needed to catch up.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Lead UX Researcher and program architect. I proposed treating HaTS not as a single survey but as layered feedback infrastructure, defined the four-component architecture, designed the V2 survey instrument, built the classification taxonomy, wrote and validated the LLM prompts, and drove the cross-functional partnership with engineering and Strategy Ops to build the dashboard and telemetry integration.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Google · <a href="https://developers.googleblog.com/introducing-project-idx-an-experiment-to-improve-full-stack-multiplatform-app-development/" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Project IDX ↗</a> → <a href="https://cloud.google.com/blog/products/application-development/firebase-studio-lets-you-build-full-stack-ai-apps-with-gemini" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Firebase Studio ↗</a> · UX Research Lead on launch</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Program Components</div><div class="cs-detail-val">HaTS V2 Survey · LLM Analysis Automation · UX Metrics Dashboard · HaTS+Telemetry Integration Proposal</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Collaborators</div><div class="cs-detail-val">Firebase Studio Engineering team. Quant Research, Strategy &amp; Operations, and Data Science partners across the DevX org.</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Tools &amp; Methods</div><div class="cs-detail-val">In-product survey platform · Gemini 2.5 Pro (LLM classification) · Looker Studio (dashboard) · Vertex AI API · Internal telemetry pipeline</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid var(--paper3);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:var(--ink3);grid-column:1/-1;">This case describes program-level architecture and methodology only. Specific findings, internal metrics, and confidential implementation details are omitted.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Program Architecture: Four Components</p>
+    <p class="cs-text" style="max-width:700px;margin-bottom:1.5rem">Rather than treating the HaTS as a single survey, I designed it as a layered feedback infrastructure where each component builds on the others.</p>
+    <div class="cs-steps">
+      <div class="cs-step"><div class="cs-step-num">1</div><div><div class="cs-step-title">The HaTS V2 Survey: from "what" to "who and why"</div><div class="cs-step-desc">Redesigned the core in-product intercept survey to move beyond a generic satisfaction score. The key methodological change: replacing a generic "reason for use" question with mindset-specific questions mapped directly to the Builder Mindsets Framework, enabling segmentation by Founder, Optimizer, Accelerator, and Learner intent. The V2 instrument was structured around builder intent rather than product satisfaction alone, covering primary goal, project context, ease-of-use against stated intent, AI usage, and an open-text improvement field. Rate-limited to once every 30 days per user to minimize fatigue.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">2</div><div><div class="cs-step-title">LLM Analysis Automation: scaling qualitative insight</div><div class="cs-step-desc">Designed the pipeline architecture and methodology, with a quant collaborator on the broader DevX research team building the automated implementation in Gemini 2.5 Pro (via Vertex AI API). The pipeline assigned each response a theme, sub-category, and tags, replacing hours of manual UXR work per cycle with a daily automated run. I wrote and iterated the classification prompts, defined the four-level feedback taxonomy through three rounds of inter-rater reliability testing with the quant collaborator (target: 80% agreement, consistently met or exceeded), and established the evaluation framework comparing LLM output against a manually-analyzed gold set.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">3</div><div><div class="cs-step-title">The UX Metrics Dashboard: real-time access for all stakeholders</div><div class="cs-step-desc">Drove the cross-functional partnership with Strategy Ops and Data Science to build a Looker Studio dashboard with daily data refresh, giving the full Firebase Studio team (PM, engineering, UXD, UXR) self-serve access to synthesized user feedback. The dashboard surfaced a Gemini-generated summary of current open-ended responses, ranked theme and sub-category breakdowns, filterable raw comments by theme and satisfaction level, and data export for offline analysis. Designed to give stakeholders the "what" quickly so UXR time went to explaining the "why."</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">4</div><div><div class="cs-step-title">HaTS + Telemetry Integration: connecting sentiment to behavior</div><div class="cs-step-desc">Co-authored a formal intake proposal to unify HaTS survey responses with the platform's telemetry stream. The proposal asked engineering to embed survey metadata directly within telemetry events, enabling queries that linked in-product event sequences to the sentiment expressed by users who experienced them. At the time, diagnosing negative sentiment required manual, ad-hoc log analysis. The integration would have made it systematic.</div></div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">What the System Surfaced</p>
+    <p class="cs-text" style="max-width:700px">The first full cycle of LLM-classified feedback surfaced roughly 10 major themes spanning categories like agentic capability and quality, workflow integration, onboarding, platform performance, and production readiness. The signals aligned with gaps previously hypothesized for certain Builder Mindsets in adjacent research, validating that the feedback infrastructure was capturing the right level of analytical resolution to inform product strategy.</p>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Efficiency</div><div class="impact-bar-val">Real-time</div><div class="impact-bar-note">LLM automation pipeline replaced manual per-cycle qualitative analysis, freeing UXR time for strategic and generative research.</div></div>
+      <div><div class="impact-bar-label">Access</div><div class="impact-bar-val">Self-serve insight</div><div class="impact-bar-note">Daily-refreshed dashboard gave PM, engineering, and UXD teams direct access to user feedback without waiting for UXR synthesis cycles.</div></div>
+      <div><div class="impact-bar-label">Precision</div><div class="impact-bar-val">From score to signal</div><div class="impact-bar-note">HaTS V2 moved the team from a single satisfaction score against a target to a segmented diagnostic capable of explaining why specific user mindsets struggled. A lagging KPI became an actionable signal.</div></div>
+      <div><div class="impact-bar-label">Roadmap</div><div class="impact-bar-val">Approved for implementation</div><div class="impact-bar-note">HaTS+Telemetry integration proposal was approved for implementation. Once complete, would have enabled direct linkage between in-product events and user sentiment.</div></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<!-- CASE 2: BUILDER MINDSETS FRAMEWORK -->
+<!-- ============================================================ -->
+<article class="cs" id="case2">
+  <div class="cs-hero light">
+    <div class="cs-eyebrow"><span class="ci-tag tag-m">Strategic Pivot</span><span class="ci-tag tag-n">AI-Native</span><span class="ci-tag tag-f">Foundational</span></div>
+    <h2 class="cs-title">02 — Builder Mindsets Framework</h2>
+    <p class="cs-subtitle">An intent-driven segmentation of AI users, built from 45K+ HaTS responses and validated three ways. Adopted as a required field on the Firebase Studio roadmap.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">45K+</span><span class="cs-outcome-lbl">HaTS responses analyzed</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">4</span><span class="cs-outcome-lbl">Mindsets defined</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">Required</span><span class="cs-outcome-lbl">Field on Firebase Studio roadmap</span></div>
+      <div class="cs-outcome"><a href="https://dora.dev/research/ai/builder-mindset/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block;"><span class="cs-outcome-num" style="border-bottom:2px solid var(--accent2);">DORA</span><span class="cs-outcome-lbl">Published research ↗</span></a></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">Firebase Studio launched in April 2025 as the natively agentic evolution of Project IDX, anchored by the App Prototyping agent and Gemini in Firebase. The platform's shift dramatically expanded who could build software: post-launch data showed a meaningful shift in the professional vs. non-professional composition of the user base, with a substantial portion coming from non-technical professional roles. Strong top-of-funnel signals indicated the user base had outgrown its persona model.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">As Firebase Studio's user base shifted from professional developers to a much broader builder population (founders, learners, and non-technical roles), the team needed a way to make strategic decisions about who to serve and how. Existing personas, built around technical skill level and job title, couldn't answer that question. We needed a framework grounded in user intent, not user identity.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Sr. UX Researcher and program lead. When the broader research team was advocating for traditional persona development, I proposed a data-grounded methodology built on the existing HaTS infrastructure and Gemini-driven synthesis. I led the analysis program, directed thematic analysis of 40K+ open-text responses, co-developed the framework, and commissioned a 20-person low-code journey mapping study with a qualitative researcher on the broader DevX team. I also led operationalization through executive alignment and roadmap integration.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Google · <a href="https://cloud.google.com/blog/products/application-development/firebase-studio-lets-you-build-full-stack-ai-apps-with-gemini" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Firebase Studio ↗</a> (evolved from <a href="https://developers.googleblog.com/introducing-project-idx-an-experiment-to-improve-full-stack-multiplatform-app-development/" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Project IDX ↗</a>) · UX Research Lead on launch</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Deliverable</div><div class="cs-detail-val">"Shaping the Future of Software Development" — Builder Mindsets Framework</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Research Inputs</div><div class="cs-detail-val">HaTS Inaugural Assessment (n=45K+) · Post-Launch Survey (n=2,285) · Low-Code Journey Mapping Interviews (n=20)</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Methods</div><div class="cs-detail-val">AI-driven thematic analysis · Large-scale survey synthesis · Journey mapping · Coordinated mixed-methods program</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid var(--paper3);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:var(--ink3);grid-column:1/-1;"><a href="https://dora.dev/insights/builder-mindset/" target="_blank" rel="noopener" style="color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--paper3);">Builder Mindsets framework published with DORA Research ↗</a>. Specific internal metrics, roadmap details, and strategic recommendations omitted from this case.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Why Personas Weren't Enough</p>
+    <div class="persona-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.75rem;">
+      <div style="padding: 1.5rem; background: white; border-radius: 8px; border-left: 3px solid var(--ink3);">
+        <p style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.75rem; font-weight: 600;">Personas describe</p>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+          <li style="padding: 0.35rem 0; border-bottom: 1px solid var(--paper3);">Who someone is</li>
+          <li style="padding: 0.35rem 0; border-bottom: 1px solid var(--paper3);">Static identity (role, skill level, demographics)</li>
+          <li style="padding: 0.35rem 0; border-bottom: 1px solid var(--paper3);">A fixed mapping per user</li>
+          <li style="padding: 0.35rem 0;">Best for: stable user populations</li>
+        </ul>
+      </div>
+      <div style="padding: 1.5rem; background: white; border-radius: 8px; border-left: 3px solid var(--accent);">
+        <p style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; font-weight: 600;">Builder Mindsets describe</p>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+          <li style="padding: 0.35rem 0; border-bottom: 1px solid var(--paper3);">What someone is trying to accomplish</li>
+          <li style="padding: 0.35rem 0; border-bottom: 1px solid var(--paper3);">Active intent (in this task, right now)</li>
+          <li style="padding: 0.35rem 0; border-bottom: 1px solid var(--paper3);">A fluid mapping that changes by task</li>
+          <li style="padding: 0.35rem 0;">Best for: rapidly expanding, AI-augmented populations</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cs-text" style="max-width:700px;margin-bottom:1.5rem">The same person can operate in different mindsets depending on the task. A senior engineer building a side project operates like a Founder; the same engineer refactoring a legacy codebase operates like an Optimizer. A model based on identity would miss the shift entirely.</p>
+    <div class="cs-quote"><p>"These aren't rigid personas; rather, they're fluid states that determine a user's approach, their definition of success, and the tools they require to build software safely and reliably."</p><cite>— <a href="https://dora.dev/insights/builder-mindset/" target="_blank" rel="noopener" style="color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--paper3);">Understanding Builder Intent in the AI Era, DORA Research ↗</a></cite></div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">The Four Builder Mindsets</p>
+    <p class="cs-text" style="max-width:700px;margin-bottom:1.5rem">We identified four mindsets based on how users engage with AI-powered development tools. Builders often embrace multiple mindsets and shift between them depending on the task.</p>
+    <div class="persona-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px,1fr))">
+      <div class="persona-card">
+        <p class="persona-name">The Founder</p>
+        <p class="persona-type">Primary intent: Monetize</p>
+        <p class="persona-quote">"How quickly can I get a working, shareable prototype to test with real users, investors, or early customers?"</p>
+        <p class="persona-item"><strong>AI as:</strong> The Dev Team, rapidly accelerating a vision and deferring traditional development</p>
+        <p class="persona-item"><strong>Success:</strong> Speed to MVP</p>
+        <p class="persona-item"><strong>Technical proficiency:</strong> Variable, often irrelevant</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">The Optimizer</p>
+        <p class="persona-type">Primary intent: Solve an Internal Problem</p>
+        <p class="persona-quote">"Does the solution reliably and effectively solve the intended business problem? Does it save the company time or money?"</p>
+        <p class="persona-item"><strong>AI as:</strong> An Optimizer, evaluated for its ability to perform a specific, reliable task toward a defined outcome</p>
+        <p class="persona-item"><strong>Success:</strong> ROI</p>
+        <p class="persona-item"><strong>Technical proficiency:</strong> Technically literate, comfortable with APIs, data structures, and integration policies</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">The Accelerator</p>
+        <p class="persona-type">Primary intent: Increase Efficiency</p>
+        <p class="persona-quote">"Does the generated code meet my professional standards? Does it make me demonstrably faster and more effective at my job?"</p>
+        <p class="persona-item"><strong>AI as:</strong> A Partner, augmenting existing skills and tools and enhancing workflows rather than replacing them</p>
+        <p class="persona-item"><strong>Success:</strong> Code quality and development velocity</p>
+        <p class="persona-item"><strong>Technical proficiency:</strong> Classically experienced; specific languages and frameworks are a primary asset</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">The Learner</p>
+        <p class="persona-type">Primary intent: Upskill</p>
+        <p class="persona-quote">"Did I successfully build something? Did I gain confidence and learn something valuable in the process?"</p>
+        <p class="persona-item"><strong>AI as:</strong> A Tutor, providing foundational guidance and step-by-step instructions throughout the building process</p>
+        <p class="persona-item"><strong>Success:</strong> Personal growth and competence</p>
+        <p class="persona-item"><strong>Technical proficiency:</strong> Defined by task-level proficiency; an ephemeral state any builder can enter</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Designing for Fluid Journeys</p>
+    <p class="cs-text" style="max-width:700px;margin-bottom:1.5rem">The framework's most operationally significant insight was about transitions. The same user moves across abstraction layers within a single session, from the highest conceptual layer of product vision down to the systems layer of integration and reliability, and into the infrastructure and code itself. The design implication is not to optimize for a mindset, but to master the transitions between them.</p>
+    <div class="cs-steps">
+      <div class="cs-step"><div class="cs-step-num">↑</div><div><div class="cs-step-title">Conceptual layer (Product vision)</div><div class="cs-step-desc">High abstraction. User provides product vision; AI generates and visually refines the MVP. Example: "Create a restaurant deals app for my city where users pay an annual fee."</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">→</div><div><div class="cs-step-title">Systems layer (Integration and reliability)</div><div class="cs-step-desc">Mid abstraction. User defines business rules or integration requirements; AI implements and verifies core logic. Example: "Connect to our Cloud bucket for attachments, set permissions to internal only."</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">↓</div><div><div class="cs-step-title">Infrastructure and code</div><div class="cs-step-desc">Low abstraction. User encounters a specific problem; AI provides targeted, precise assistance. Example: "Refactor this component to use React hooks instead of class-based components."</div></div></div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Validation</p>
+    <p class="cs-text" style="max-width:700px;margin-bottom:1.5rem">The framework was independently validated three ways before adoption.</p>
+    <div class="cs-insights">
+      <div class="cs-insight" style="border-left-color:var(--accent)"><div class="cs-insight-title">Qualitative validation</div><div class="cs-insight-text">20 low-code journey mapping interviews with externally-recruited builders, conducted by a qualitative researcher on the broader DevX team. The mindsets held across the interview population.</div></div>
+      <div class="cs-insight" style="border-left-color:var(--accent2)"><div class="cs-insight-title">Quantitative validation</div><div class="cs-insight-text">Statistical testing of the Firebase Studio post-launch survey (n=2,285) using Qualtrics Stats iQ found that user intent was the most statistically significant predictor of CSAT. <a href="#case3" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">See Case 03 →</a></div></div>
+      <div class="cs-insight" style="border-left-color:var(--teal)"><div class="cs-insight-title">External validation</div><div class="cs-insight-text">An industry analyst partner mapped 20 independently-recruited interviewees to the framework and adopted it as the structuring lens for their strategic recommendations. <a href="#case4" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">See Case 04 →</a></div></div>
+    </div>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Roadmap adoption</div><div class="impact-bar-val">Required field</div><div class="impact-bar-note">No item could be added to the Firebase Studio roadmap or backlog without specifying the target Builder Mindset.</div></div>
+      <div><div class="impact-bar-label">Independent application</div><div class="impact-bar-val">Quant prompt analysis</div><div class="impact-bar-note">A quant researcher on the broader DevX team independently applied the framework to 6M+ Studio Prototyper agent prompts, finding evidence that confirmed the Founder and Learner mindsets at scale.</div></div>
+      <div><div class="impact-bar-label">External publication</div><div class="impact-bar-val">DORA Research</div><div class="impact-bar-note">Co-authored "<a href="https://dora.dev/research/ai/builder-mindset/" target="_blank" rel="noopener" style="color:rgba(250,249,245,0.85);text-decoration:none;border-bottom:1px solid rgba(250,249,245,0.4);">Understanding Builder Intent in the AI Era ↗</a>" with DORA Research, opening the framework to the broader developer community.</div></div>
+      <div><div class="impact-bar-label">Methodological scale</div><div class="impact-bar-val">AI-native synthesis</div><div class="impact-bar-note">Gemini 2.5 Pro analysis of 40K+ HaTS open-text responses, validated through inter-rater confidence testing. A scaled approach to large-scale qualitative synthesis.</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Strategic Outcome</p>
+    <p class="cs-text" style="max-width:760px">The Builder Mindsets Framework didn't just describe Firebase Studio's user base. It shaped what the team built next. Working with the lead PM, I mapped the framework against the roadmap, and the team committed to strategically targeting a subset of the mindsets, with investment priorities tied to the top research-derived adoption criteria for AI tools.</p>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<!-- CASE 3: VALIDATING THE FRAMEWORK -->
+<!-- ============================================================ -->
+<article class="cs" id="case3">
+  <div class="cs-hero dark">
+    <div class="cs-eyebrow"><span class="ci-tag tag-n">Strategic Validation</span><span class="ci-tag tag-m">Cohort Design</span><span class="ci-tag tag-f">Mixed Methods</span></div>
+    <h2 class="cs-title">03 — Validating the Framework</h2>
+    <p class="cs-subtitle">A broad-based survey deployed to Firebase Studio users one week after Google I/O 2025. Designed to capture cohort-specific signals across active users, lapsed users, light-touch users, and dormant accounts. Statistical testing in Qualtrics Stats iQ established user intent as the most significant predictor of CSAT.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">2,285</span><span class="cs-outcome-lbl">Survey respondents</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">4 cohorts</span><span class="cs-outcome-lbl">Usage states routed via conditional logic</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">Stat. sig.</span><span class="cs-outcome-lbl">Predictor of CSAT</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">Validated</span><span class="cs-outcome-lbl">Builder Mindsets framework</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">One month after Firebase Studio's launch, the HaTS survey was capturing a continuous signal from users actively engaging with the product. But it had a blind spot: the users who had already left. The team needed a fuller accounting of the user base, including those who had tried it and churned, signed up but never engaged, or were comparing Studio to a growing field of competitors.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">The strategic questions were: who stays, who churns, and why? Which segments drive satisfaction? And does user intent (as defined by the emerging Builder Mindsets framework) actually predict company-level satisfaction outcomes, or is it just a useful descriptive lens?</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Lead researcher and report author. I designed the research plan and survey instrument (5 sections with conditional logic), coordinated cross-functional approval and distribution via Qualtrics, conducted the statistical analysis in Qualtrics Stats iQ, authored the topline report, and presented findings to the Firebase Studio product team. Collaborated with Qualitative Research and Strategy &amp; Operations partners on the broader DevX team.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Google · <a href="https://cloud.google.com/blog/products/application-development/firebase-studio-lets-you-build-full-stack-ai-apps-with-gemini" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Firebase Studio ↗</a> (evolved from <a href="https://developers.googleblog.com/introducing-project-idx-an-experiment-to-improve-full-stack-multiplatform-app-development/" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Project IDX ↗</a>) · UX Research Lead on launch</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Fielding dates</div><div class="cs-detail-val">May–June 2025 (post-Google I/O launch wave)</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Distribution</div><div class="cs-detail-val">Qualtrics web-based survey distributed via email campaign to opted-in users</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Survey Design</div><div class="cs-detail-val">5 sections with conditional logic: Demographics · Discovery &amp; First Impressions · Current Experience (cohort-routed) · Technology &amp; Preferences · Optional Feedback</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Collaborators</div><div class="cs-detail-val">Qualitative Research, Strategy &amp; Operations, and Data Science partners across the DevX org</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid var(--paper3);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:var(--ink3);grid-column:1/-1;">This case describes program-level methodology and structural findings only. Specific internal metrics, business-sensitive numbers, and confidential implementation details are omitted.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Survey Design: A Strategic Research Instrument</p>
+    <p class="cs-text" style="max-width:700px;margin-bottom:1.5rem">The survey was designed with conditional logic to capture meaningfully different experiences across four distinct usage states, allowing for targeted analysis of each cohort rather than a single averaged dataset.</p>
+    <div class="cs-steps">
+      <div class="cs-step"><div class="cs-step-num">1</div><div><div class="cs-step-title">Continue to use it: active retained users</div><div class="cs-step-desc">Routed to questions about most valuable features, what could be improved, and open-ended feedback. The "what's working" signal.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">2</div><div><div class="cs-step-title">Used it for a while, but stopped: lapsed users</div><div class="cs-step-desc">Routed to structured churn reason selection and open-ended "what would bring you back" question. The richest signal for product priorities.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">3</div><div><div class="cs-step-title">Poked around, never used seriously: light touch</div><div class="cs-step-desc">Same churn battery as lapsed users. Captured friction in the earliest stages of the product experience.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">4</div><div><div class="cs-step-title">Signed up but never used: dormant accounts</div><div class="cs-step-desc">Routed to "why didn't you start" question, capturing barriers to first engagement, distinct from barriers to continued use.</div></div></div>
+    </div>
+    <p class="cs-text" style="margin-top:1rem">The rationale for fielding approximately one week post-I/O: sufficient time for users to explore features and form real opinions, past the honeymoon effect, and early enough to identify churn drivers before they compounded.</p>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Key Findings</p>
+    <div class="cs-insights">
+      <div class="cs-insight" style="border-left-color:var(--accent)">
+        <div class="cs-insight-title">AI features were both the strongest acquisition driver and the most-cited churn driver</div>
+        <div class="cs-insight-text">The same features pulling users in were most reliably disappointing them, a structural product challenge rather than a customer-service issue.</div>
+      </div>
+      <div class="cs-insight" style="border-left-color:var(--accent2)">
+        <div class="cs-insight-title">Satisfaction was bimodally distributed</div>
+        <div class="cs-insight-text">Among users who continued using the product, satisfaction was strong. The dissatisfied population was larger than the neutral population, suggesting active detractor risk rather than passive non-engagement.</div>
+      </div>
+      <div class="cs-insight" style="border-left-color:var(--teal)">
+        <div class="cs-insight-title">Top-of-funnel conversion was the dominant churn point</div>
+        <div class="cs-insight-text">A meaningful share of users came initially out of curiosity, and a substantial portion of that group churned before establishing real engagement. The gap between initial interest and value demonstration was the critical product challenge.</div>
+      </div>
+      <div class="cs-insight" style="border-left-color:var(--ink3)">
+        <div class="cs-insight-title">"Professional" described organizational context, not coding ability</div>
+        <div class="cs-insight-text">The user base was a mix of technical and non-technical professionals. The combined professional population formed a majority, directly seeding the Builder Mindsets framework's foundational claim that user intent (not technical proficiency) was the most useful segmentation lens.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">What Retained Users Valued</p>
+    <p class="cs-text" style="max-width:700px">Retained users described two distinct strengths: the speed of going from idea to functional prototype, and (when AI features worked) a qualitatively different development experience compared to standalone tools. The delta between this satisfied experience and the frustration reported by churned users framed the core product challenge: the product's value claim was real, but inconsistently delivered.</p>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Recommendations &amp; Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Validation</div><div class="impact-bar-val">Builder Mindsets framework</div><div class="impact-bar-note">Statistical testing in Qualtrics Stats iQ found user intent was the most statistically significant predictor of CSAT. <a href="#case2" style="color:rgba(250,249,245,0.85);text-decoration:none;border-bottom:1px solid rgba(250,249,245,0.4);">See Case 02 →</a></div></div>
+      <div><div class="impact-bar-label">Foundational</div><div class="impact-bar-val">Cohort segmentation</div><div class="impact-bar-note">Established four-cohort segmentation through conditional survey routing, allowing distinct analytical treatment of active, lapsed, light-touch, and dormant users.</div></div>
+      <div><div class="impact-bar-label">Methodological</div><div class="impact-bar-val">Survey infrastructure</div><div class="impact-bar-note">Designed cohort-aware survey instrument with conditional logic, deployed within weeks of product launch through email distribution to opted-in users.</div></div>
+      <div><div class="impact-bar-label">Strategic input</div><div class="impact-bar-val">Prioritized recommendations</div><div class="impact-bar-note">Delivered three prioritized product recommendations to Firebase Studio product and engineering leadership.</div></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<!-- CASE 4: COMMISSIONING STRATEGIC RESEARCH -->
+<!-- ============================================================ -->
+<article class="cs" id="case4">
+  <div class="cs-hero dark">
+    <div class="cs-eyebrow"><span class="ci-tag tag-n">Research Strategy</span><span class="ci-tag tag-m">Competitive Intelligence</span><span class="ci-tag tag-f">Mixed Methods</span></div>
+    <h2 class="cs-title">04 — Commissioning Strategic Research</h2>
+    <p class="cs-subtitle">A four-month strategic research engagement with an industry analyst partner. Goal: identify where, when, and how Firebase Studio could differentiate and grow professional developer adoption. Third validation leg of the Builder Mindsets framework.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">4 months</span><span class="cs-outcome-lbl">Strategic engagement</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">20</span><span class="cs-outcome-lbl">Professional developer interviews</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">8</span><span class="cs-outcome-lbl">Industry analyst SMEs engaged</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">45+</span><span class="cs-outcome-lbl">SDLC capabilities evaluated</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">Firebase Studio launched in April 2025 as the natively agentic evolution of Project IDX. The product had been built for the full software development lifecycle, but its market presence read as a prototyping tool. As a growing field of AI-native development tools entered the market, the team needed external perspective on how to compete and grow in the segments where the product had real strengths.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">The strategic questions for the engagement were: Where does Firebase Studio play best? Where should it compete given the existing AI tooling ecosystem? And what would it take to differentiate and grow with the segments the product was built to serve? Answering these required external perspective and competitive intelligence the internal team couldn't generate alone.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Sr. UX Researcher on Firebase Studio and IDX. I commissioned and directed the industry analyst engagement over four months, defined the three research objectives that structured the analysis, provided strategic context through internal documentation, and served as the primary Google liaison throughout.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Google · <a href="https://developers.googleblog.com/introducing-project-idx-an-experiment-to-improve-full-stack-multiplatform-app-development/" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Project IDX ↗</a> → <a href="https://cloud.google.com/blog/products/application-development/firebase-studio-lets-you-build-full-stack-ai-apps-with-gemini" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--accent2);">Firebase Studio ↗</a> · UX Research Lead on launch</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Partners</div><div class="cs-detail-val">Industry analyst partner</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Deliverable</div><div class="cs-detail-val">Firebase Studio Strategic Analysis Final Report</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Methods</div><div class="cs-detail-val">Industry analyst partnership · 20 professional developer interviews · Internal strategy documentation review · Competitive landscape analysis · Builder Mindsets framework validation</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Scope</div><div class="cs-detail-val">Internal strategy and product documentation reviewed · 45+ SDLC capabilities evaluated · Industries and org sizes across North America</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid var(--paper3);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:var(--ink3);grid-column:1/-1;">This case describes program-level research strategy and validation methodology only. Specific competitive findings, capability recommendations, and confidential strategic guidance are omitted.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Three Engagement Objectives</p>
+    <p class="cs-text" style="max-width:680px;margin-bottom:1.5rem">I structured the engagement around three interlocking questions, each designed to move from diagnosis to strategy:</p>
+    <div class="cs-insights">
+      <div class="cs-insight"><div class="cs-insight-title">How pro devs choose</div><div class="cs-insight-text">What were the top needs in the professional developer market, and what AI-enabled tools (Google and competitors) did they use? What drove selection at the individual, team, and organizational level?</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">What to build</div><div class="cs-insight-text">What AI-enabled SDLC capabilities were most impactful for professional developers? What gaps existed in Firebase Studio's current offering relative to how pro devs actually worked?</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">How to position</div><div class="cs-insight-text">How could Firebase Studio leverage the existing Google development ecosystem to reach the segments it was built to serve?</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Key Findings</p>
+    <p class="cs-text" style="max-width:680px;margin-bottom:1.5rem">The engagement surfaced three structural findings, each pointing to a different dimension of the underadoption question.</p>
+    <div class="cs-insights">
+      <div class="cs-insight" style="border-left-color:var(--accent)"><div class="cs-insight-title">Perceived fit was misaligned</div><div class="cs-insight-text">Firebase Studio's organic positioning attracted user mindsets distinct from the segments the product was built to serve. Professional developer teams had already assembled tool stacks from a competitive market, and adoption decisions were being driven by criteria outside raw AI capability. The product was being evaluated on dimensions where the AI tooling market broadly was still maturing.</div></div>
+      <div class="cs-insight" style="border-left-color:var(--accent2)"><div class="cs-insight-title">A capability gap defined the table stakes</div><div class="cs-insight-text">The analyst identified four capability category gaps for professional developer adoption: enterprise-grade security and quality controls, integration with existing environments and legacy systems, organizational context awareness, and platform extensibility. Each represented a class of capability the analyst's interviewees considered essential rather than aspirational.</div></div>
+      <div class="cs-insight" style="border-left-color:var(--teal)"><div class="cs-insight-title">The strategic opportunity was structural</div><div class="cs-insight-text">No vendor currently offered a contextual, trustworthy, scalable AI-powered solution that spanned the full SDLC. That gap represented a strategic opening contingent on closing the table-stakes capability gap first. The analyst's recommendations were sequenced across immediate, near-term, GTM, and positioning horizons, each tied to specific mindset segments.</div></div>
+    </div>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Strategic shift</div><div class="impact-bar-val">Product direction</div><div class="impact-bar-note">Findings directly informed Firebase Studio's roadmap priorities for the segments the product was built to serve.</div></div>
+      <div><div class="impact-bar-label">Validation</div><div class="impact-bar-val">Builder Mindsets framework</div><div class="impact-bar-note">The analyst partner mapped 20 independently-recruited interviewees to the Builder Mindsets framework and adopted it as the structuring lens for their recommendations, providing the third independent validation leg. <a href="#case2" style="color:rgba(250,249,245,0.85);text-decoration:none;border-bottom:1px solid rgba(250,249,245,0.4);">See Case 02 →</a></div></div>
+      <div><div class="impact-bar-label">Research strategy</div><div class="impact-bar-val">Cross-stream validation</div><div class="impact-bar-note">Analyst findings were validated against emerging insights from the broader HaTS program and post-launch survey work running in parallel, ensuring findings held across research streams before delivery to leadership.</div></div>
+      <div><div class="impact-bar-label">Future research</div><div class="impact-bar-val">Open questions surfaced</div><div class="impact-bar-note">Identified open questions for downstream investigation spanning monetization, collaboration, and ecosystem positioning.</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Strategic Outcome</p>
+    <p class="cs-text" style="max-width:760px">The engagement directly informed Firebase Studio's strategic positioning and provided the third validation leg of the Builder Mindsets framework. The analyst partner's adoption of the framework as their structuring lens, without my prompting, was particularly significant. It confirmed the framework's portability beyond the Firebase Studio context.</p>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<!-- CASE 5: THE FUTURE OF MAKE -->
+<!-- ============================================================ -->
+<article class="cs" id="case5">
+  <div class="cs-hero light">
+    <div class="cs-eyebrow"><span class="ci-tag tag-q">Foundational</span><span class="ci-tag tag-m">Longitudinal</span><span class="ci-tag tag-f">Field Research</span></div>
+    <h2 class="cs-title">05 — The Future of Make</h2>
+    <p class="cs-subtitle">Foundational research informing Autodesk's transition to a verified, named-user education licensing model for 5-6 million annual education users. Lean mixed-methods study across 55 educators, IT admins, and students at 23 institutions in 4 countries. Longitudinal follow-up surfaced a structural insight about AI-augmented software equity that the 2019 research had only hinted at.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">55</span><span class="cs-outcome-lbl">Participants</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">23</span><span class="cs-outcome-lbl">Institutions</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">4</span><span class="cs-outcome-lbl">Countries</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">2019 → 2021</span><span class="cs-outcome-lbl">Longitudinal arc</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">In 2019, Autodesk's education program supported roughly 5-6 million annual registrations for educators, IT admins, and students across institutions worldwide. As the company prepared to transition this program from anonymous access to a verified, named-user licensing model, the Ecommerce, Experience Design, and Education teams realized they had critical knowledge gaps about how education users actually operated day-to-day. The stakes weren't just commercial: Autodesk's portfolio increasingly included AI-augmented design software (Fusion, with its generative AI design tools and cloud-based optimization features) that depended on infrastructure access in ways traditional desktop CAD did not.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">How would verification affect the workflows of instructors, IT admins, and students who relied on the program? Were their needs similar to commercial users or fundamentally different? With a roadmap decision looming in three months, the team needed research that could inform both the immediate policy decision and longer-term education UX strategy.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Lead UX Researcher. I designed the full research strategy, trained 10 cross-functional research assistants across Education, Ecommerce, and Experience Design teams, and facilitated stakeholder alignment workshops. I conducted the 48 US and UK interviews with a design strategist partner, who took notes during sessions and translated my persona outlines and journey map structures into final design artifacts. Research assistant pairs I trained conducted the 7 interviews in Singapore and India and walked the team through their findings in weekly debriefs. After the 2020 product launch, I conducted longitudinal follow-up interviews with original participants to validate the 2019 predictions and surface emergent patterns.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Autodesk</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Locations</div><div class="cs-detail-val">USA, UK, India, Singapore</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Timeline</div><div class="cs-detail-val">6 months initial fieldwork (Jan–Jun 2019), with longitudinal follow-up through 2021</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Collaborators</div><div class="cs-detail-val">Ecommerce PM, Experience Design Strategy, Education Field Engagement, 10 Research Assistants</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Participants</div><div class="cs-detail-val">21 Educators · 19 IT Admins · 15 Students across 23 institutions</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid var(--paper3);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:var(--ink3);grid-column:1/-1;">This case describes research methodology and structural findings. Specific internal metrics, business-sensitive numbers, and identifying participant details are omitted.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Kickoff &amp; Alignment</p>
+    <p class="cs-text" style="max-width:700px">I facilitated two virtual stakeholder workshops to align the Education and Experience Design teams before a single interview was conducted. The first workshop prioritized the research audience and mapped known pain points. The second sketched out a preliminary education journey map and identified critical knowledge gaps. From these sessions, I established three non-negotiable business goals for the research:</p>
+    <div class="cs-insights" style="margin-top:1.25rem">
+      <div class="cs-insight"><div class="cs-insight-title">Reduce misuse without opening piracy paths</div><div class="cs-insight-text">Balance access with verification without inadvertently creating workarounds.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Improve education site performance</div><div class="cs-insight-text">Increase awareness of how to do business with Autodesk in educational contexts.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Eliminate redundancy</div><div class="cs-insight-text">Align with the commercial platform and capabilities wherever possible.</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Research Strategy</p>
+    <p class="cs-text" style="max-width:680px;margin-bottom:1.5rem">When roadmap priorities shifted and the Ecommerce team needed to decide on the verification workflow in three months, I adapted. Rather than a longer study, I designed a lean mixed-methods approach that would yield the highest-value insights under time and resource pressure.</p>
+    <div class="cs-steps">
+      <div class="cs-step"><div class="cs-step-num">1</div><div><div class="cs-step-title">Research Training Sessions</div><div class="cs-step-desc">Trained 10 cross-functional research assistants on AEIOU observation, intercept interview techniques, customer research agreements, and field presence. Each pair received a full research kit.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">2</div><div><div class="cs-step-title">Classroom &amp; Lab Observation</div><div class="cs-step-desc">Research pairs visited schools during live class and open lab times. Used AEIOU guides, intercept interview guides, and direct observation to capture real workflows, not recalled ones.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">3</div><div><div class="cs-step-title">Contextual Inquiry</div><div class="cs-step-desc">Probed for meaning and motivation during or immediately following key product management and usage activities. Created customized question sets for classes vs. labs.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">4</div><div><div class="cs-step-title">55 1:1 Interviews Across 4 Countries</div><div class="cs-step-desc">Conducted 48 interviews in the US (38) and UK (10) alongside a design strategist partner who captured notes during sessions. Research assistant pairs I trained conducted 7 additional interviews in Singapore (5) and India (2). Prepared distinct interview guides for educators, students, and IT admins. Final cohort: 21 educators, 19 IT admins, 15 students across 23 institutions.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">5</div><div><div class="cs-step-title">Weekly Stakeholder Debriefs &amp; Master Synthesis</div><div class="cs-step-desc">Research assistant pairs walked the broader team through their interview sessions and field notes in weekly debriefs (with notes also sent directly to me immediately after each session). Master synthesis uncovered cross-persona themes and informed persona development for educator, IT admin, and student archetypes.</div></div></div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">What the Personas Captured</p>
+    <p class="cs-text" style="max-width:720px">Master synthesis produced three persona archetypes (educator, IT admin, and student) and an academic-calendar journey map contextualized for each. The personas were designed to anchor future education UX work as durable artifacts beyond the immediate verification decision, while the journey map captured the rhythm of how education users actually engaged with Autodesk products across a school year: installations spiking before semester start, lab management peaks during midterms, support escalations at semester end. The personas were validated quantitatively through a follow-up survey designed for distribution by the Education team.</p>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Findings &amp; Insights</p>
+    <div class="cs-insights">
+      <div class="cs-insight"><div class="cs-insight-title">Verification would create real friction</div><div class="cs-insight-text">The new workflow would increase friction in account creation, lead to elevated support cases, and hit hardest among educators without dedicated IT support.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Education users had fundamentally different needs</div><div class="cs-insight-text">Resources available to education audiences differed fundamentally from commercial users. Education-branded experiences needed contextualization for educators and students, not CAD managers.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">LMS partnerships emerged as an opportunity</div><div class="cs-insight-text">Learning Management Systems were ubiquitous in classes and labs. A partnership strategy with LMS providers could significantly improve service delivery and support.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Proactive outreach was critical</div><div class="cs-insight-text">Institutions needed guidance before changes went live, not after. Marketing to education audiences should precede any verification rollout by weeks, not days.</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">What the Predictions Captured (and What Covid Revealed)</p>
+    <p class="cs-text" style="max-width:720px;margin-bottom:1.25rem">Post-launch metrics confirmed the 2019 research's predictions about verification friction. Customer Effort Score and task completion rates for education audiences dropped exactly as forecasted, with elevated support cases concentrated among educators without dedicated IT support. The findings were validated quantitatively through follow-up survey work and qualitatively through return interviews with original participants.</p>
+    <p class="cs-text" style="max-width:720px;margin-bottom:1.25rem">The Covid disruption surfaced a deeper finding the 2019 research had only hinted at: AI-augmented design software (including Autodesk Fusion, with its generative AI design tools and cloud-based optimization features) had fundamentally different equity dynamics than traditional desktop CAD. In the follow-up interviews, educators described stopping teaching Fusion entirely rather than teach software they couldn't teach to an equitable standard. One educator described students whose families drove them to school parking lots late at night, sitting with them in the car so they could use the school's internet to complete homework, because the LMS required digital submissions and home connectivity wasn't available.</p>
+    <p class="cs-text" style="max-width:720px">The pattern was consistent: the more AI-augmented and cloud-dependent the software, the more infrastructure-dependent its educational use, and the more catastrophic the equity gap when infrastructure access broke down. Verification friction, layered on top of these dynamics, compounded what was already a fragile system.</p>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Lessons Learned</p>
+    <p class="cs-text" style="max-width:720px">The 2019 research and its longitudinal follow-up surfaced two structural patterns worth carrying forward. First: organizational alignment was research work, not overhead. Multiple business priorities pulling in different directions consumed time that more senior framing might have shortened. Second: feature-level analytical framings could obscure infrastructure-level realities. When an executive in the post-launch debrief asked about feature enjoyment, the more honest answer required first establishing that usage data was reflecting access failures rather than product preferences. The lens brought to the analytical conversation determined what leadership could hear.</p>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Foundational</div><div class="impact-bar-val">3 education personas</div><div class="impact-bar-note">Delivered three validated personas for educators, IT admins, and students. Adopted as durable artifacts for future education UX work.</div></div>
+      <div><div class="impact-bar-label">Predictive accuracy</div><div class="impact-bar-val">Quantitatively confirmed</div><div class="impact-bar-note">Post-launch metrics (CES and task completion rates for education audiences) confirmed the research's predicted impact of verification friction.</div></div>
+      <div><div class="impact-bar-label">Methodological</div><div class="impact-bar-val">Lean mixed-methods under pressure</div><div class="impact-bar-note">Demonstrated rigorous research delivery under tight timeline constraints through cross-functional training and observation-led design.</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Strategic Outcome</p>
+    <p class="cs-text" style="max-width:760px">The case anticipated questions that are now central to AI-augmented software design: when AI-cloud-dependent capabilities define the product, equity becomes a research question, not just an access question. Recognizing this dimension early shifts what foundational research should be measuring.</p>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<!-- CASE 6: CUSTOMER EFFORT SCORE -->
+<!-- ============================================================ -->
+<article class="cs" id="case6">
+  <div class="cs-hero dark">
+    <div class="cs-eyebrow"><span class="ci-tag tag-n">Program Design</span><span class="ci-tag tag-m">Mixed Methods</span><span class="ci-tag tag-f">Continuous Measurement</span></div>
+    <h2 class="cs-title">06 — Customer Effort Score Program</h2>
+    <p class="cs-subtitle">Designing, launching, and stewarding Autodesk's first corporate-level digital satisfaction metric. A three-year longitudinal program that became the top-line signal for executive digital experience decisions across four workstreams and six collaborating teams.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">3yr</span><span class="cs-outcome-lbl">Program Duration</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">+12pt</span><span class="cs-outcome-lbl">Manage Access CES</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">6K</span><span class="cs-outcome-lbl">Monthly Responses</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">24</span><span class="cs-outcome-lbl">Languages</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body dark">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">In 2019, Autodesk's Chief Digital Officer announced the need for a single, standardized top-line digital customer experience metric. Until that point, Autodesk had measured digital experience through scattered satisfaction scores across teams, with no unified instrument for executive decision-making.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">My Digital Platform &amp; Experience research team was responsible for developing and implementing the new metric from scratch: defining what "good" looked like, how to measure it across four interaction touchpoints, and how to turn data into decisions across six cross-functional teams.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Lead Researcher for the Research &amp; Analytics function across all four workstreams. I designed the program's measurement architecture, instrumented the cross-property behavioral trace pipeline, ran quarterly Key Driver Analysis with an Analyst and Data Scientist, and presented monthly and quarterly insights to workstream stakeholders and executive leadership.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Autodesk</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Location</div><div class="cs-detail-val">San Francisco, CA</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Timeline</div><div class="cs-detail-val">3 years (2019–2022)</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Workstream Structure</div><div class="cs-detail-val">Buy · Manage Access · Download &amp; Install · Self Help</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Collaborators</div><div class="cs-detail-val">PM · Design · Engineering · CX Analytics · Data Science · Content Strategy</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Touchpoints Measured</div><div class="cs-detail-val">Buy software · Self-help · Download/install · Manage user access</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid rgba(250,249,245,0.15);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:rgba(250,249,245,0.55);grid-column:1/-1;">This case describes program-level architecture, methodology, and structural findings. Specific stakeholder interactions, internal implementation details, and business-sensitive numbers beyond publicly defensible targets are omitted.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Program Architecture: Four Workstreams, One Research Thread</p>
+    <p class="cs-text" style="max-width:720px">The program was structured around four interaction-focused workstreams (Buy, Manage Access, Download &amp; Install, Self Help), each with dedicated PM, Design, Engineering, and Analytics resources, reporting upward to a Steering Committee of three senior leaders. I served as the unified Research function across all four workstreams, ensuring measurement consistency, cross-workstream pattern recognition, and synthesized leadership reporting. The structure prevented siloed insight: what the Buy workstream learned about confusion at the subscription decision could directly inform what the Manage Access workstream prioritized.</p>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">The ASSESS → PRIORITIZE → IMPLEMENT Cycle</p>
+    <p class="cs-text" style="max-width:680px;margin-bottom:1.5rem">I designed the program's operating rhythm, a quarterly cycle that transformed raw CES data into actionable roadmap priorities. The cadence kept teams accountable and ensured leadership had a clear view of experience health.</p>
+    <div class="cs-steps">
+      <div class="cs-step"><div class="cs-step-num">1</div><div><div class="cs-step-title">Continuous Data Collection</div><div class="cs-step-desc">6K monthly responses across 24 languages. Intercept surveys measured ease (% rating 5-7) for four key digital interactions: buying, self-help, download, and managing access.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">2</div><div><div class="cs-step-title">Behavioral Trace Analysis via Power BI</div><div class="cs-step-desc">For logged-in users who took the CES survey during a session, I instrumented cross-property session tracking that captured page-level journey paths across all four digital properties, subscription and account context, and screen recordings of individual sessions. Surfaced in Power BI: from top-line CES score down to individual user journeys, filterable by score, touchpoint, and account type. This allowed identification of exactly which journey paths were generating friction and driving score degradation, closing the loop between behavior and sentiment at the case level, not just the aggregate.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">3</div><div><div class="cs-step-title">Actionable Drivers Initiative</div><div class="cs-step-desc">Partnered with an Analyst and Data Scientist to run advanced data modeling, identifying the 3-5 most impactful drivers of effort score per workstream and presenting quarterly to stakeholder teams.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">4</div><div><div class="cs-step-title">Monthly &amp; Quarterly Insights Presentations</div><div class="cs-step-desc">Monthly: comment topic trends, recent launch impacts, data deep-dives, and roadmap recommendations. Quarterly: leadership share-outs with full cross-workstream analysis.</div></div></div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Insights That Drove Decisions</p>
+    <div class="cs-insights">
+      <div class="cs-insight"><div class="cs-insight-title">Behavior closed the loop that scores opened</div><div class="cs-insight-text">Aggregate CES scores told the team something was wrong. Cross-property session traces told the team exactly where and for whom. The ability to move from a 3-out-of-7 score to the screen recording of that user's broken journey path in under two clicks changed how quickly the team could diagnose and prioritize friction.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">The right segmentation changed the answer</div><div class="cs-insight-text">Working with an analytics colleague, I modeled what CES scores would have looked like had we separated student and professional users: two populations with fundamentally different effort tolerances and task contexts. The counterfactual showed that student users were systematically masking professional user friction in aggregate scores, with meaningful implications for roadmap prioritization.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Country and language experiences diverged</div><div class="cs-insight-text">My 2021 research share-outs surfacing different country and language experiences directly triggered the creation of a new country-language strategic initiative for Digital Platform &amp; Experience. Global experiences were not equivalent, and the program needed to surface that.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Success bred over-indexing on noisy data</div><div class="cs-insight-text">The program's visibility was a structural challenge in itself. Stakeholders across levels (executives, directors, managers, ICs) monitored the dashboards closely enough that a 1-point intraday score movement could trigger fire-drill messages, despite the score being based on a rolling quarterly average. I added a statistical significance reminder at the end of every share-out to recalibrate expectations and reinforce that program health was measured over time, not minutes.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Downstream workstreams scored differently by design</div><div class="cs-insight-text">Self Help and similar downstream workstreams structurally couldn't see the same score highs as upstream workstreams like Manage Access. By the time users reached help and assistance, they had usually already had a frustrating experience. The program understood this analytically, but workstream leads sometimes felt the scoring didn't reflect the hard work their teams were doing. The takeaway: a unified metric needed paired qualitative framing to surface workstream-specific context, or it risked flattening the contribution of teams that lived at the harder edges of the customer journey.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Cross-data integration produced richer stories</div><div class="cs-insight-text">The most valuable insights came from combining CES with behavioral analytics, support case data, and A/B test results, weaving a richer story of the customer experience than any single data source could carry.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Program structure was research</div><div class="cs-insight-text">Building the operating model (the meeting cadence, report formats, workstream structure) was as important as the analysis. Without it, even great data went unused.</div></div>
+    </div>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">3-Year Program Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Score Change</div><div class="impact-bar-val">+12pt</div><div class="impact-bar-note">Manage Access workstream CES improvement over the program lifetime.</div></div>
+      <div><div class="impact-bar-label">2020</div><div class="impact-bar-val">Beat target</div><div class="impact-bar-note">Exceeded commercial user CES goal in the program's second year.</div></div>
+      <div><div class="impact-bar-label">Recognition</div><div class="impact-bar-val">SAP Innovation Award 2020</div><div class="impact-bar-note">The CES program was recognized with Autodesk's 2020 SAP Innovation Award for transforming customer experience measurement.</div></div>
+      <div><div class="impact-bar-label">Outcome</div><div class="impact-bar-val">Corporate metric</div><div class="impact-bar-note">CES adopted as the top-line digital experience signal across Autodesk.</div></div>
+    </div>
+  </div>
+</article>
+
+
+<!-- ============================================================ -->
+<!-- CASE 7: THE SPIRIT OF THE RULE -->
+<!-- ============================================================ -->
+<article class="cs" id="case7">
+  <div class="cs-hero dark">
+    <div class="cs-eyebrow"><span class="ci-tag tag-m">Cross-Functional</span><span class="ci-tag tag-q">Velocity</span><span class="ci-tag tag-n">Research-to-Production</span></div>
+    <h2 class="cs-title">07 — The Spirit of the Rule</h2>
+    <p class="cs-subtitle">A client voting misalignment in Indonesia triggered a 7-week cycle: research-driven diagnosis, disclosure redesign, and SQL CASE expressions deployed to production at the height of proxy season.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">7wk</span><span class="cs-outcome-lbl">Full Cycle</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">SQL</span><span class="cs-outcome-lbl">Deployed</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">All</span><span class="cs-outcome-lbl">Emerging Markets</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">New</span><span class="cs-outcome-lbl">Stock Text Adopted</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body dark">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">The Viewpoint platform supported institutional investors voting ballots according to customized voting guidelines, referencing the relevant client policy for each ballot. The User Policy Implementation team (client service managers with research backgrounds) built custom policies for clients and certified that investor votes were implemented in accordance with their stewardship requirements.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">A client notified me that their ballots were being automatically voted in favor of routine proposals in Indonesia, contrary to their governance policy. The platform wasn't flagging potentially problematic proposals or triggering manual ballot reviews. At the height of proxy season, I needed to investigate, redesign, and deploy a fix across multiple internal teams in weeks.</p>
+        <br>
+        <p class="cs-lbl">The Core Tension</p>
+        <p class="cs-text">In emerging markets like Indonesia, financial reports were typically released before annual meetings but after research publication. The research team interpreted available company documents as "sufficient information" for vote recommendations. The client interpreted missing financials as "insufficient," and their policy required them to vote manually as a result. Both interpretations were legitimate. The bug was that the platform encoded only one, and the client's policy wasn't being honored.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">User Policy Specialist with Client Service Manager responsibilities. I led the investigation and diagnosis, facilitated cross-functional team alignment, designed the new voting workflow scenarios and disclosure prototypes, conducted usability testing, configured the new policy rules through the platform's GUI (which compiled to SQL CASE expressions), and led QA before deployment. I also presented voting approaches to clients and prepared the implementation report for the client's board of directors.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Company</div><div class="cs-detail-val">Glass Lewis</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Timeline</div><div class="cs-detail-val">2 months (7-week active cycle)</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Methods</div><div class="cs-detail-val">Interpretation sessions, task analysis, user journey mapping, parallel prototyping, scenarios, usability testing, rule configuration, QA</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Collaborators</div><div class="cs-detail-val">User Policy Implementation team · Research team · Product Development</div></div>
+        <div class="cs-detail-row" style="border-top:1px solid rgba(250,249,245,0.15);padding-top:0.75rem;margin-top:0.5rem;"><div class="cs-detail-val" style="font-style:italic;font-size:0.78rem;color:rgba(250,249,245,0.55);grid-column:1/-1;">This case describes research methodology, technical implementation, and structural findings. Client identity, internal project specifics, and proprietary platform details have been generalized.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">7-Week Research &amp; Implementation Cycle</p>
+    <div class="cs-steps">
+      <div class="cs-step"><div class="cs-step-num">Wk1</div><div><div class="cs-step-title">Diagnosis</div><div class="cs-step-desc">Reviewed investor feedback, voting metrics, and usage analytics to scope the problem. Reached out to several other clients to understand how widespread the Indonesian market challenge was and how they were managing it.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">Wk2</div><div><div class="cs-step-title">Team Alignment &amp; Problem Framing</div><div class="cs-step-desc">Met with the project team including the emerging markets research manager. Interrogated the project brief, reviewed research, and confirmed two root causes: opaque research disclosure language and a misconfigured client voting strategy.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">Wk3</div><div><div class="cs-step-title">Journey Mapping</div><div class="cs-step-desc">Created a user journey map tracing the portfolio manager's workflow from ballot notification through vote submission, mapping goals, channels, emotional experience, and business KPIs at each stage.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">Wk4</div><div><div class="cs-step-title">Scenario Design &amp; Prototyping</div><div class="cs-step-desc">Sketched use case scenarios for investors with varying degrees of emerging market experience. Selected two new research disclosure designs to prototype that would provide thorough, clear market-specific descriptions.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">Wk5</div><div><div class="cs-step-title">Usability Testing &amp; Validation</div><div class="cs-step-desc">Conducted task-based usability testing with the emerging markets research team to evaluate time and effort required for new system prompts. Put new voting approaches in front of clients from different experience groups to validate alignment with their policies.</div></div></div>
+      <div class="cs-step"><div class="cs-step-num">Wk6–7</div><div><div class="cs-step-title">Rule Configuration &amp; QA</div><div class="cs-step-desc">Configured the platform's policy GUI to build new voting rules (compiling to SQL CASE expressions) supporting both broad and narrow policy interpretations. Tested all configured rules and produced a document covering all possible test cases before deployment.</div></div></div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Before → After: The Policy Rule</p>
+    <div class="policy-diff">
+      <div class="policy-box policy-before">
+        <p class="policy-label">Before</p>
+        <p style="font-size:0.8rem;color:var(--ink3);margin-bottom:0.5rem">Vote FOR routine agenda items if sufficient information, otherwise AGAINST</p>
+        <div class="policy-rule">IF sufficient_info = TRUE THEN vote = 'FOR'<br>ELSE vote = 'AGAINST'</div>
+        <p style="font-size:0.78rem;color:var(--accent);margin-top:0.5rem">Problem: Research team defined "sufficient." Client's policy said otherwise.</p>
+      </div>
+      <div class="policy-box policy-after">
+        <p class="policy-label">After</p>
+        <p style="font-size:0.8rem;color:var(--ink3);margin-bottom:0.5rem">In Indonesia, vote MANUAL on routine agenda items</p>
+        <div class="policy-rule">IF market = 'Indonesia'<br>AND item_type = 'routine'<br>THEN vote = 'MANUAL'</div>
+        <p style="font-size:0.78rem;color:var(--teal);margin-top:0.5rem">Result: Client reviewed all routine proposals manually, per their actual policy.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Impact</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Deployed</div><div class="impact-bar-val">SQL rules live</div><div class="impact-bar-note">New CASE expressions in production after QA.</div></div>
+      <div><div class="impact-bar-label">Expanded</div><div class="impact-bar-val">All emerging markets</div><div class="impact-bar-note">Client requested identical changes across all emerging market voting strategies.</div></div>
+      <div><div class="impact-bar-label">Systemic change</div><div class="impact-bar-val">New stock text</div><div class="impact-bar-note">Emerging markets research team created country-specific disclosure language for all investors.</div></div>
+      <div><div class="impact-bar-label">Methodological</div><div class="impact-bar-val">Cross-functional velocity</div><div class="impact-bar-note">Demonstrated lean research-to-production capability across qualitative research, design, and rule configuration in a 7-week cycle.</div></div>
+    </div>
+  </div>
+</article>
+
+
+<!-- ============================================================ -->
+<!-- CASE 8: LIMINAL STATE -->
+<!-- ============================================================ -->
+<article class="cs" id="case8">
+  <div class="cs-hero teal">
+    <div class="cs-eyebrow"><span class="ci-tag tag-f">Field Research</span><span class="ci-tag tag-q">Ethnography</span><span class="ci-tag tag-m">Policy Research</span></div>
+    <h2 class="cs-title">08 — Liminal State</h2>
+    <p class="cs-subtitle">Placemaking among the displaced. Eight months embedded in Cairo's Ard al-Liwa neighborhood, evaluating the real-world impact of UNHCR's Urban Refugee Policy for the Somali Development Organization.</p>
+    <div class="cs-outcome-row">
+      <div class="cs-outcome"><span class="cs-outcome-num">8mo</span><span class="cs-outcome-lbl">Embedded Fieldwork</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">6</span><span class="cs-outcome-lbl">Mixed Qualitative Methods</span></div>
+      <div class="cs-outcome"><span class="cs-outcome-num">Fulbright</span><span class="cs-outcome-lbl">Fellowship · Cairo 2010</span></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <div class="cs-two">
+      <div>
+        <p class="cs-lbl">The Background</p>
+        <p class="cs-text">As a 2009-2010 Fulbright Research Fellow based in Cairo, I worked across multiple displaced communities (Somali, Iraqi, Ethiopian, Eritrean) navigating Egypt's refugee resettlement system. The UN Refugee Agency operated one of the world's oldest urban refugee programs from Cairo, making the city a critical transit point. Community-based organizations like the Somali Development Organization (SDO) facilitated access to services and advocated for refugee rights, but the gap between UNHCR policy and lived reality was vast. The SDO engagement, my most cohesive deep-context partnership during the fellowship, was the focus of this case.</p>
+        <br>
+        <p class="cs-lbl">The Challenge</p>
+        <p class="cs-text">Evaluate UNHCR's Policy on Refugee Protection and Solutions in Urban Areas through deep ethnographic engagement with SDO. Produce evidence the organization could use in its work with UNHCR. The work needed to honor what the community already knew while organizing that knowledge into a form institutional partners could engage with.</p>
+        <br>
+        <p class="cs-lbl">My Role</p>
+        <p class="cs-text">Independent researcher under Fulbright Research Fellowship. I designed and executed the full ethnographic study, conducted all surveys, interviews, observation, and focus groups, facilitated workshops between SDO and UNHCR representatives, analyzed transcripts for recurring themes, and delivered an evidence-based recommendations report to SDO leadership for their use in advocacy work with UNHCR.</p>
+      </div>
+      <div class="cs-details-box">
+        <div class="cs-detail-row"><div class="cs-detail-key">Project</div><div class="cs-detail-val">Fulbright Research Fellowship</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Partners</div><div class="cs-detail-val">Somali Development Organization · AUC Center for Migration and Refugee Studies · UNHCR · Documentary filmmaker partner</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Timeline</div><div class="cs-detail-val">8 months (Jan–Aug 2010), within a 2009-2010 Fulbright fellowship year</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Location</div><div class="cs-detail-val">Cairo, Egypt · Ard al-Liwa neighborhood</div></div>
+        <div class="cs-detail-row"><div class="cs-detail-key">Methods</div><div class="cs-detail-val">Ethnography · Participant observation · Directed storytelling · Stakeholder maps · Workshops · Focus groups · Surveys · 1:1 Interviews · Literature reviews</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">8-Month Project Timeline</p>
+    <div class="cs-timeline">
+      <div class="cs-tl-phase"><p class="cs-tl-month">January</p><p class="cs-tl-name">Ethnographic Lens</p><p class="cs-tl-desc">Embedded in Ard al-Liwa. Familiarized with neighborhood cafes, markets, and daily rhythms.</p></div>
+      <div class="cs-tl-phase"><p class="cs-tl-month">February</p><p class="cs-tl-name">Identifying Stakeholders</p><p class="cs-tl-desc">Brainstorming webs and stakeholder flow diagrams with SDO's program coordinator.</p></div>
+      <div class="cs-tl-phase"><p class="cs-tl-month">Mar–Apr</p><p class="cs-tl-name">Fieldwork</p><p class="cs-tl-desc">Surveys, interviews, observation, focus groups. Capturing gaps between what people said and what people did.</p></div>
+      <div class="cs-tl-phase"><p class="cs-tl-month">May–Jun</p><p class="cs-tl-name">Analysis &amp; Synthesis</p><p class="cs-tl-desc">Transcript analysis for themes. Framework for identifying UNHCR intervention opportunities.</p></div>
+      <div class="cs-tl-phase"><p class="cs-tl-month">Jul–Aug</p><p class="cs-tl-name">Collaborative Action</p><p class="cs-tl-desc">On-site human rights trainings, strategic planning sessions, SDO-UNHCR meeting preparation.</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Policy vs. Reality</p>
+    <p class="cs-text" style="margin-bottom:1.25rem">My research mapped UNHCR's stated policy commitments against what the Somali community in Ard al-Liwa actually experienced:</p>
+    <div class="policy-vs">
+      <div class="pv-box policy">
+        <p class="pv-label">UNHCR Policy (Stated)</p>
+        <p class="pv-item">Art. 43: Uphold education, vocational training, and self-reliance</p>
+        <p class="pv-item">Art. 79: Conduct surveys and opinion polls with urban refugees</p>
+        <p class="pv-item">Art. 141: Combat xenophobia through public campaigns</p>
+      </div>
+      <div class="pv-box reality">
+        <p class="pv-label">Reality on the Ground</p>
+        <p class="pv-item">Many SDO members were illiterate; UNHCR discontinued skills programs after 2 months citing budget</p>
+        <p class="pv-item">UNHCR had no direct contact with Ard al-Liwa; participatory assessments were rare</p>
+        <p class="pv-item">Refugees described being caught between a host country that didn't want them and a home country too dangerous to return to</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body gray">
+    <p class="cs-lbl">Key Insights</p>
+    <div class="cs-insights">
+      <div class="cs-insight"><div class="cs-insight-title">Identity vs. Age: the "Elder" Problem</div><div class="cs-insight-text">UNHCR selected community "elders" by age from case files, ignoring clan affiliation and experiential knowledge. This created deep distrust. SDO meetings with UNHCR were gridlocked: elders pushed for resettlement details; UNHCR focused on local integration. The mismatch was structural, not individual.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">The Feedback Loop That Didn't Work</div><div class="cs-insight-text">Refugees reached out to SDO, SDO met with UNHCR, no resolution emerged, refugees protested, UNHCR convened another meeting, the cycle repeated. No mechanism existed to break the loop because stakeholder priorities were fundamentally misaligned.</div></div>
+      <div class="cs-insight"><div class="cs-insight-title">Resettlement vs. Integration</div><div class="cs-insight-text">Stakeholder priorities were structurally misaligned. SDO constituents perceived resettlement as the only durable solution, while UNHCR's durable solutions framework also included voluntary repatriation and local integration. The country of refuge was responsible for protecting refugees within its borders, but receiving countries decided who got resettled. The mismatch wasn't fixable through better meetings; it required addressing the underlying policy framework.</div></div>
+    </div>
+    <div class="cs-quote" style="margin-top:1.5rem"><p>"Sometimes, it feels like being in an open prison; there's nowhere to go."</p><cite>— SDO program coordinator, in conversation</cite></div>
+  </div>
+
+  <div class="impact-bar">
+    <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,249,245,0.38);margin-bottom:1rem;">Legacy</p>
+    <div class="impact-bar-inner">
+      <div><div class="impact-bar-label">Delivered</div><div class="impact-bar-val">To community, not public</div><div class="impact-bar-note">At SDO's request, the findings were delivered for the community's use in self-advocacy rather than published publicly. The report could have put SDO's funding at risk. The decision shaped a lasting commitment: research must reach the people who can act on it, and the researcher's job is to find ways to do that even when institutional paths are closed.</div></div>
+      <div><div class="impact-bar-label">Inspired</div><div class="impact-bar-val">Living Communitas</div><div class="impact-bar-note">9-episode documentary treatment submitted to Black Public Media, centering refugee first-person perspectives across Sudanese, Somali, Ethiopian, and Eritrean communities.</div></div>
+      <div><div class="impact-bar-label">Foundational</div><div class="impact-bar-val">Practice lineage</div><div class="impact-bar-note">This work taught me that ethnography alone could not close gaps between policy and lived reality, and that the people most affected by those gaps were often least able to name them publicly. That insight shaped the research practice that runs through every subsequent case in this portfolio.</div></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <p class="cs-lbl">Lineage</p>
+    <p class="cs-text" style="max-width:760px">The Cairo work taught me that being there mattered, but being there alone was not enough. Research in service of communities navigating powerful institutions has to reach the people who can act on it, in a form they can use, often through paths the institution hasn't sanctioned. That orientation has shaped every case in this portfolio: from the parking-lot improvisations of education users locked out of cloud-based design tools, to the Builder Mindsets framework's insistence that user intent (not assumed technical proficiency) was the right lens for AI-native product strategy.</p>
+  </div>
+</article>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="s-title reveal" style="color:var(--accent)">Let's talk</h2>
+  <div class="contact-btns reveal">
+    <a href="mailto:Bre.Arder@gmail.com" class="contact-btn pri">✉ Bre.Arder@gmail.com</a>
+    <a href="tel:+18109863878" class="contact-btn sec">810.986.3878</a>
+    <a href="https://www.linkedin.com/in/brearder/" target="_blank" rel="noopener" class="contact-btn sec">LinkedIn ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>Bre Arder · UX Research Portfolio</span>
+  <span>New York City, NY</span>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('rb').style.width = pct + '%';
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
